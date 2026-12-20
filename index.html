@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostyka (DIAG) — wycena DCF</title>
+<meta name="description" content="Mój model wyceny DCF spółki Diagnostyka S.A. (GPW: DIAG) z interaktywnym panelem: trzy scenariusze, WACC, metoda Gordona i Exit Multiple, cena docelowa 12M i analiza wrażliwości.">
+<meta property="og:title" content="Diagnostyka (DIAG) — wycena DCF">
+<meta property="og:description" content="Cena docelowa 12M: 146,24 PLN · TRZYMAJ · WACC 9,42% · śr. ROIC 5Y 22,9%">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --green:#2C4A3E; --green-2:#3E6455; --sage:#EBF0ED; --sage-2:#C9D6CF; --shade:#F6F7F6;
+  --ink:#1F2933; --body:#33404A; --muted:#5B6770; --faint:#8A959C; --line:#DDE2DF;
+  --hold:#9A6A12; --hold-bg:#FBF3E2; --hold-line:#EBD3A2;
+  --buy:#2F6F4E;  --buy-bg:#E5F1EA;  --buy-line:#B9D8C6;
+  --sell:#8A2C3B; --sell-bg:#F7E8EB; --sell-line:#E4C0C7;
+  --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+table,.tnum{font-variant-numeric:tabular-nums}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap>*,.cols>*,.panel>*,.note>*,.strip>*{min-width:0}
+
+/* nagłówek */
+header{padding:36px 0 0}
+.meta{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.meta b{color:var(--green);font-weight:600}
+h1{font-size:clamp(26px,3.6vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.015em;margin:0 0 12px;max-width:820px}
+h2{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:15px;font-weight:600;margin:0 0 10px}
+.lede{color:var(--body);max-width:760px;margin:0 0 20px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-2);color:#fff}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* pasek liczb */
+.strip{background:var(--shade);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.strip-in>*{min-width:0}.fig:first-child{padding-left:0}
+.fig{padding:16px 18px}
+.fig + .fig{border-left:1px solid var(--line)}
+.fig .l{font-size:13px;color:var(--muted)}
+.fig .v{font-size:27px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+.fig .v small{font-size:14px;font-weight:500;color:var(--muted);margin-left:3px}
+.fig .s{font-size:12.5px;color:var(--muted)}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:16px;margin:0 0 20px}
+.rec .badge{margin:0}
+.rec-tp{color:var(--body)}
+.hint{font-size:13.5px;color:var(--muted);margin:-8px 0 26px;max-width:760px}
+.ctx{margin:0;padding:10px 0 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+tr.sub-b td{font-weight:600}
+#tblRisk .badge{margin:0 0 0 6px;font-size:11.5px;padding:1px 7px}
+.badge{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.05em;padding:2px 9px;border-radius:4px;border:1px solid;margin-bottom:4px}
+.badge.hold{color:var(--hold);background:var(--hold-bg);border-color:var(--hold-line)}
+.badge.buy{color:var(--buy);background:var(--buy-bg);border-color:var(--buy-line)}
+.badge.sell{color:var(--sell);background:var(--sell-bg);border-color:var(--sell-line)}
+.up{color:var(--buy);font-weight:600}.down{color:var(--sell);font-weight:600}
+
+/* sekcje */
+section{padding:36px 0 34px;border-top:1px solid var(--line)}
+header + section, .strip + section{border-top:0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.sub-title{font-size:14px;font-weight:600;margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.sub-title span{font-weight:400;font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+
+/* tabele */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:12.5px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--ink)}
+tr.total td{font-weight:650;background:var(--sage)}
+tr.total td:first-child{padding-left:8px}
+tr.sub td{color:var(--muted);font-size:12.5px}
+td.ind{padding-left:14px!important}
+.col-hist{color:var(--muted)}
+.notes{font-size:12.5px;color:var(--muted);margin:10px 0 0;display:flex;gap:4px 18px;flex-wrap:wrap}
+
+/* wykresy */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.chart-box{position:relative;height:300px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.line{height:0;border-top:2px dashed var(--hold);border-radius:0;width:16px;vertical-align:3px}
+.legend i.tick{width:3px;background:var(--ink)}
+
+/* teza */
+.note{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.pt{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pt:first-child{padding-top:0}
+.pt:last-child{border-bottom:0}
+.pt dt{font-weight:650;font-size:14.5px;line-height:1.45}
+.pt dt span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pt dd{margin:0;color:var(--body)}
+.pt dd p{margin:0 0 8px}
+.pt dd p:last-child{margin:0}
+.pt.end{background:var(--sage);border-radius:6px;padding:14px 16px;border-bottom:0;margin-top:6px}
+.aside h3{margin-top:0}
+.aside .tbl + h3{margin-top:26px}
+.aside table{font-size:13px}
+.aside td.on,.aside th.on{background:var(--sage);font-weight:600}
+
+/* wrażliwość */
+.sens td.cell{text-align:center}
+.sens td.center{outline:2px solid var(--green);outline-offset:-2px;font-weight:700}
+.sens th.rowh{font-weight:500;color:var(--ink);font-size:13px}
+.sens thead th{text-align:center}
+.sens thead th:first-child{text-align:left}
+.sens-legend{display:flex;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.sens-legend span{display:inline-flex;align-items:center;gap:6px}
+.sens-legend i{width:13px;height:13px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
+
+/* stopka */
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+.disclaimer{background:var(--shade);border-left:3px solid var(--hold-line);padding:14px 16px;margin-bottom:18px;color:var(--body)}
+.disclaimer b{color:var(--ink)}
+.foot-row{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .panel,.note,.cols{grid-template-columns:minmax(0,1fr)}
+  .cols{gap:28px}
+  .strip-in{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(odd){padding-left:0}
+  .fig + .fig{border-left:0}
+  .fig:nth-child(even){border-left:1px solid var(--line)}
+  .fig:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .pt{grid-template-columns:minmax(0,1fr);gap:4px}
+  .fig{padding:12px 14px}
+  .fig .v{font-size:22px}
+  .chart-box{height:260px}
+  .sub-title span{white-space:normal}
+  .xs{display:none}
+  td:first-child{white-space:normal}
+  #tblRisk .badge{display:table;margin:4px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.links,.hint{display:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="meta"><b>Diagnostyka S.A. (GPW: DIAG)</b> · raport z wyceny · grudzień 2026</p>
+  <h1>Diagnostyka: bardzo dobry biznes, ale większość atutów jest już w cenie</h1>
+  <p class="rec">Moja rekomendacja (scenariusz bazowy): <span class="badge hold">TRZYMAJ</span> <span class="rec-tp">cena docelowa 12M <b class="tnum">146,24 PLN</b> <span class="tnum">(<span class="up">+2,0%</span> vs kurs 143,40 PLN, z dywidendą <span class="up">+5,0%</span>)</span></span></p>
+  <div class="links">
+    <a class="btn primary" href="[WKLEJ_LINK_DO_GOOGLE_SHEETS]" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
+      Model w Google Sheets</a>
+    <a class="btn" href="Model_DCF_Diagnostyka_Pro_v3.xlsx" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+      Pobierz Excel (.xlsx)</a>
+    <a class="btn" href="https://www.linkedin.com/in/michalrutkowski1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg>
+      LinkedIn</a>
+  </div>
+  <p class="hint">Chcesz przetestować własne założenia, edytować pojedyncze lata lub włączyć dyskontowanie Mid-Year? Otwórz dynamiczny model w Google Sheets albo pobierz plik Excel.</p>
+</header>
+
+<div class="strip"><div class="wrap">
+  <div class="strip-in">
+    <div class="fig">
+      <div class="l">Cena docelowa 12M</div>
+      <div class="v">146,24<small>PLN</small></div>
+      <div class="s">wartość dziś × (1 + Ke) − DPS</div>
+    </div>
+    <div class="fig">
+      <div class="l">Wartość dziś</div>
+      <div class="v">136,56<small>PLN</small></div>
+      <div class="s">vs kurs <span class="down">−4,8%</span></div>
+    </div>
+    <div class="fig">
+      <div class="l">WACC</div>
+      <div class="v">9,42<small>%</small></div>
+      <div class="s">Ke 10,31% · Kd(1−T) 5,43%</div>
+    </div>
+    <div class="fig">
+      <div class="l">Średni ROIC 5Y</div>
+      <div class="v">22,9<small>%</small></div>
+      <div class="s">2025A: 19,3%</div>
+    </div>
+  </div>
+  <p class="ctx tnum">Kurs 143,40 PLN · kapitalizacja 4 840,7 mln PLN · EV 5 921,7 mln PLN · dług netto/EBITDA 1,8x · DPS 4,40 PLN / 3,1%</p>
+</div></div>
+
+<main class="wrap">
+
+  <section id="wycena">
+    <div class="sec-head">
+      <h2>Wycena: scenariusz bazowy</h2>
+      <p>Koniec okresu · WACC 9,42% · g 2,5% · Exit 8,5x EV/EBITDA · DCF 50% Gordon / 50% Exit</p>
+    </div>
+    <div class="tbl">
+      <table id="tblVal" aria-label="Wyniki wyceny">
+        <thead><tr><th>PLN / akcję</th><th>Dziś</th><th>vs kurs</th><th>12M TP</th><th>vs kurs</th><th>PV(TV) / EV</th><th>Przedział wrażliwości</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="notes" id="valNotes"></div>
+
+    <div class="sub-title">Profil ryzyka i potencjału (12M TP)</div>
+    <div class="tbl">
+      <table id="tblRisk" aria-label="Profil ryzyka i potencjału">
+        <thead><tr><th>Scenariusz</th><th>12M TP</th><th>vs kurs</th><th class="xs">Wzrost r/r</th><th class="xs">Marża EBITDA</th><th class="xs">CapEx</th><th class="xs">g</th><th class="xs">Exit</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="notes" id="riskNote"></p>
+
+    <div class="cols" style="margin-top:8px">
+      <div>
+        <div class="sub-title">Wskaźniki: 2025A vs. średnia z prognozy</div>
+        <div class="tbl">
+          <table id="tblKpi" aria-label="Kluczowe wskaźniki">
+            <thead><tr><th>Wskaźnik</th><th>2025A</th><th>Prognoza 5Y</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="sub-title">Wycena DCF krok po kroku (tys. PLN)</div>
+        <div class="tbl">
+          <table id="tblBridge" aria-label="Most EV do kapitału własnego">
+            <thead><tr><th></th><th>Gordon</th><th>Exit</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">Model operacyjny i FCFF (tys. PLN) <span>2023A–2025A historia · 2026P–2030P prognoza</span></div>
+    <div class="tbl"><table id="tblOps" aria-label="Model operacyjny"></table></div>
+  </section>
+
+  <section id="wykresy">
+    <div class="cols">
+      <div>
+        <h2>EBITDA i FCFF</h2>
+        <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">tys. PLN, lata historyczne wyszarzone</span></p>
+        <div class="chart-box"><canvas id="chFc" role="img" aria-label="EBITDA i FCFF 2023A–2030P"></canvas></div>
+        <div class="legend"><span><i style="background:#2C4A3E"></i>EBITDA</span><span><i style="background:#9DB5A8"></i>FCFF</span><span><i style="background:#D5DDD8"></i>2023A–2025A</span></div>
+      </div>
+      <div>
+        <h2>Przedział wyceny vs. kurs</h2>
+        <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">PLN na akcję, min–max z tabel wrażliwości</span></p>
+        <div class="chart-box"><canvas id="chRange" role="img" aria-label="Przedział wyceny metodą Gordona i Exit Multiple na tle kursu"></canvas></div>
+        <div class="legend"><span><i style="background:#C9D6CF;border:1px solid #2C4A3E"></i>Przedział</span><span><i class="tick"></i>Wycena bazowa</span><span><i class="line"></i>Kurs 143,40 PLN</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teza">
+    <div class="sec-head">
+      <h2>Teza i założenia</h2>
+      <p>Jak doszedłem do liczb w scenariuszu bazowym</p>
+    </div>
+
+    <div class="note">
+      <dl style="margin:0">
+        <div class="pt">
+          <dt>Pozycja rynkowa i aplikacja</dt>
+          <dd><p>Diagnostyka zbudowała sobie wyraźną fosę. Wejście na rynek diagnostyki na taką skalę ma wysoką barierę, a pozycja lidera daje jej sporą przewagę. Ważnym elementem jest też aplikacja mobilna, która buduje zaufanie i skłania pacjentów do powrotu przy kolejnych badaniach. Jednorazowe wizyty zamieniają się w ten sposób w długotrwałe relacje.</p>
+          <p>Jakość tego biznesu widać w zwrocie z kapitału: ROIC wyniósł <b>19,3%</b> w 2025 r., a w 5-letniej prognozie rośnie średnio do <b>22,9%</b> (przy WACC <b>9,42%</b>).</p></dd>
+        </div>
+        <div class="pt">
+          <dt>Wzrost przychodów<span>8,0% r/r w bazowym</span></dt>
+          <dd><p>Tempo powyżej <b>23%</b> z lat 2024–2025 (+22,8% i +23,6% r/r) nie jest do utrzymania w dłuższym terminie. Wtedy wynik mocno napędzały przejęcia oraz wysoka inflacja, która wymuszała podwyżki cen. W bazowym scenariuszu zakładam bardziej realistyczny wzrost organiczny na poziomie ok. <b>8%</b> rocznie (z 2,41 do 3,54&nbsp;mld&nbsp;PLN w 2030P). Wspiera go starzenie się społeczeństwa i rosnąca liczba badań na pacjenta.</p></dd>
+        </div>
+        <div class="pt">
+          <dt>Marża, CapEx i kapitał obrotowy<span>EBITDA 23,0% · CapEx 7,5% · ΔNWC 6,0%</span></dt>
+          <dd><p>Cały sektor jest w fazie intensywnego rozwoju i Diagnostyka nadal inwestuje w skalę. Same zakupy sprzętu i rozbudowa laboratoriów obciążają jednak przepływy w linii <b>CapEx</b>. Przyjmuję <b>7,5%</b> przychodów, czyli nieco powyżej ostatnich 4 kwartałów (7,0%) i poniżej szczytu 8,5% z 2025 r.</p>
+          <p>Na poziomie operacyjnym presja płacowa w ochronie zdrowia utrzyma marżę EBITDA poniżej poziomów z lat 2024–2025 (24,2–25,6%). Nie zakładam jednak jej głębokiego spadku i zostawiam ją na obecnym poziomie ok. <b>23,0%</b>, zbieżnym z ostatnimi 4 kwartałami. Amortyzacja to <b>8,5%</b> przychodów, a ΔNWC <b>6,0%</b> przyrostu sprzedaży, z buforem na wolniejszy spływ należności ze szpitali i NFZ.</p></dd>
+        </div>
+        <div class="pt">
+          <dt>Wartość rezydualna<span>g 2,5% · Exit 8,5x EV/EBITDA</span></dt>
+          <dd><p>Starzenie się społeczeństwa pomaga popytowi w najbliższych latach, ale w stopie wzrostu wieczystego zostaję przy bazowym <b>2,5%</b> (cel inflacyjny). Mnożnik wyjścia obniżam z obecnych <b>10,1x</b> (na wynikach 2025A) do <b>8,5x</b>. Główny powód to brak planów ekspansji zagranicznej. Spółka ma w Polsce ciągle duży rynek, ale wraz z dojrzewaniem sektora i kurczeniem się populacji przestrzeń do wysokiego wzrostu będzie z czasem maleć.</p>
+          <p>Obie metody dobrze się wzajemnie sprawdzają: Gordon implikuje <b>7,9x</b> EV/EBITDA, a Exit Multiple stopę g na poziomie <b>2,9%</b>.</p></dd>
+        </div>
+        <div class="pt">
+          <dt>Jak liczę</dt>
+          <dd><p>Dyskontuję FCFF WACC-iem z CAPM. Wartość rezydualną liczę dwiema metodami i biorę z nich średnią 50/50. Z EV przechodzę na kapitał własny po odjęciu długu netto i udziałów niekontrolujących (NCI). Cena docelowa 12M to wartość dziś × (1 + Ke) minus dywidenda. ROIC liczę na średnim kapitale zainwestowanym (kapitał własny + NCI + dług netto).</p></dd>
+        </div>
+        <div class="pt end">
+          <dt>Wniosek: TRZYMAJ</dt>
+          <dd><p>Diagnostyka to bardzo dobry, rentowny biznes, ale przy kursie 143,40 PLN większość tych atutów jest już w cenie. Z modelu wychodzi wartość godziwa na dziś <b>136,56 PLN</b> (−4,8%) oraz 12-miesięczna cena docelowa <b>146,24 PLN</b> (+2,0%, lub <b>+5,0%</b> łącznie z dywidendą 4,40 PLN). Kierunkowo jest to zbieżne z ostrożnym podejściem ostatnich raportów biur maklerskich.</p></dd>
+        </div>
+      </dl>
+
+      <aside class="aside">
+        <h3>WACC</h3>
+        <div class="tbl"><table aria-label="WACC">
+          <tbody>
+            <tr><td>Rf</td><td>6,06%</td></tr>
+            <tr><td>Beta · ERP</td><td>0,85 · 5,00%</td></tr>
+            <tr><td>Ke = Rf + β × ERP</td><td>10,31%</td></tr>
+            <tr><td>Kd · CIT</td><td>6,70% · 19%</td></tr>
+            <tr><td>Kd(1−T)</td><td>5,43%</td></tr>
+            <tr><td>E/V · D/V</td><td>81,7% · 18,3%</td></tr>
+            <tr class="total"><td>WACC</td><td>9,42%</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Scenariusze, 2026P–2030P</h3>
+        <div class="tbl"><table id="tblScen" aria-label="Założenia scenariuszy"></table></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="wrazliwosc">
+    <div class="sec-head">
+      <h2>Wrażliwość wyceny dziś (PLN)</h2>
+      <p>Wokół założeń scenariusza bazowego</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Gordon: WACC vs. g</h3>
+        <div class="tbl"><table class="sens" id="sensG"></table></div>
+      </div>
+      <div>
+        <h3>Exit Multiple: WACC vs. EV/EBITDA</h3>
+        <div class="tbl"><table class="sens" id="sensE"></table></div>
+      </div>
+    </div>
+    <div class="sens-legend">
+      <span><i style="background:rgba(138,44,59,.22)"></i>poniżej kursu 143,40</span>
+      <span><i style="background:rgba(47,111,78,.22)"></i>powyżej kursu</span>
+      <span><i style="background:#fff;outline:2px solid #2C4A3E;outline-offset:-2px"></i>scenariusz bazowy</span>
+      <span>Krok: WACC 0,5 p.p., g 0,25 p.p., mnożnik 1,0x</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <b>Zastrzeżenie.</b> Projekt ma charakter wyłącznie edukacyjny i powstał jako część mojego portfolio. Nie stanowi rekomendacji inwestycyjnej w rozumieniu Rozporządzenia MAR (UE 596/2014) ani porady inwestycyjnej, prawnej czy podatkowej. Nie jestem licencjonowanym doradcą inwestycyjnym. Wycena opiera się na publicznych danych spółki i moich własnych założeniach, które mogą okazać się błędne. Inwestowanie w akcje wiąże się z ryzykiem utraty kapitału.
+    </div>
+    <div class="foot-row">
+      <span>Dane: sprawozdania roczne 2023A–2025A, raporty śródroczne 2026 · stan na grudzień 2026</span>
+      <span><a href="https://www.linkedin.com/in/michalrutkowski1">LinkedIn</a> · <a href="[WKLEJ_LINK_DO_GOOGLE_SHEETS]">Google Sheets</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   1. DANE WEJŚCIOWE (tys. PLN, o ile nie zaznaczono inaczej)
+   ========================================================= */
+const D = {
+  price: 143.40, shares: 33756500, dps: 4.40,
+  debt: 1080644, cash: 18424, nci: 18795, bookEq: 528397,
+  rf: 0.0606, beta: 0.85, erp: 0.05, kd: 0.067, tax: 0.19,
+  wGordon: 0.5, buy: 0.15, sell: -0.05,
+  sensStep: { wacc: 0.005, g: 0.0025, mult: 1.0 },
+  hist: {
+    years: ["2023A","2024A","2025A"],
+    rev:    [1587979, 1950147, 2410467],
+    ebitda: [381505, 499536, 584495],
+    da:     [147245, 161525, 201794],
+    capex:  [81306, 132709, 204781],
+    dnwc:   [19790, 43198, 21303]
+  },
+  projYears: ["2026P","2027P","2028P","2029P","2030P"]
+};
+D.netDebt  = D.debt - D.cash;                       // 1 062 220
+D.mcap     = D.price * D.shares / 1000;             // 4 840 682
+D.marketEV = D.mcap + D.netDebt + D.nci;            // 5 921 697
+D.ic0      = D.bookEq + D.nci + D.netDebt;          // 1 609 412
+D.ke       = D.rf + D.beta * D.erp;                 // 10,31%
+D.kdAT     = D.kd * (1 - D.tax);                    // 5,43%
+D.wE       = D.mcap / (D.mcap + D.debt);
+D.wD       = D.debt / (D.mcap + D.debt);
+D.wacc     = D.ke * D.wE + D.kdAT * D.wD;           // 9,42%
+
+const flat = v => [v,v,v,v,v];
+const SCEN = {
+  pes:  { name:"Pesymistyczny", growth:flat(0.05), margin:flat(0.215), da:flat(0.088), capex:flat(0.085), nwc:flat(0.08), g:0.020, mult:7.0 },
+  base: { name:"Bazowy",        growth:flat(0.08), margin:flat(0.230), da:flat(0.085), capex:flat(0.075), nwc:flat(0.06), g:0.025, mult:8.5 },
+  opt:  { name:"Optymistyczny", growth:flat(0.11), margin:flat(0.245), da:flat(0.082), capex:flat(0.065), nwc:flat(0.04), g:0.030, mult:10.0 }
+};
+
+/* =========================================================
+   2. SILNIK MODELU (logika 1:1 z arkuszem FCFF / Wrażliwość)
+   ========================================================= */
+function history(){
+  const h = D.hist, o = {rev:[],ebitda:[],da:[],ebit:[],nopat:[],capex:[],dnwc:[],fcff:[]};
+  for (let i=0;i<3;i++){
+    const ebit = h.ebitda[i]-h.da[i], nopat = ebit - Math.max(0, ebit*D.tax);
+    o.rev.push(h.rev[i]); o.ebitda.push(h.ebitda[i]); o.da.push(h.da[i]); o.ebit.push(ebit);
+    o.nopat.push(nopat); o.capex.push(h.capex[i]); o.dnwc.push(h.dnwc[i]);
+    o.fcff.push(nopat + h.da[i] - h.capex[i] - h.dnwc[i]);
+  }
+  return o;
+}
+const HIST = history();
+
+function forecast(sc){
+  const o = {growth:[],rev:[],ebitda:[],da:[],ebit:[],nopat:[],capex:[],dnwc:[],fcff:[],ic:[],roic:[]};
+  let rev = HIST.rev[2], ic = D.ic0;
+  for (let i=0;i<5;i++){
+    const prev = rev; rev = prev*(1+sc.growth[i]);
+    const ebitda = rev*sc.margin[i], da = rev*sc.da[i], ebit = ebitda-da;
+    const nopat = ebit - Math.max(0, ebit*D.tax);
+    const capex = rev*sc.capex[i], dnwc = (rev-prev)*sc.nwc[i];
+    const fcff = nopat + da - capex - dnwc;
+    const icPrev = ic; ic = ic + capex - da + dnwc;
+    o.growth.push(sc.growth[i]); o.rev.push(rev); o.ebitda.push(ebitda); o.da.push(da); o.ebit.push(ebit);
+    o.nopat.push(nopat); o.capex.push(capex); o.dnwc.push(dnwc); o.fcff.push(fcff);
+    o.ic.push(ic); o.roic.push(nopat/((icPrev+ic)/2));
+  }
+  return o;
+}
+
+// PV przepływów 5-letnich; mid = 0 (koniec okresu) lub 0,5 (Mid-Year)
+function pvFcff(fc, w, mid){ let s=0; for(let i=0;i<5;i++) s += fc.fcff[i]/Math.pow(1+w, i+1-mid); return s; }
+const toShare = ev => (ev - D.netDebt - D.nci)*1000/D.shares;
+const target12 = p => p*(1+D.ke) - D.dps;
+
+function gordon(fc, w, g, mid){
+  if (w <= g) return null;
+  const pv = pvFcff(fc,w,mid);
+  const tv = fc.fcff[4]*(1+g)/(w-g);
+  const pvTv = tv/Math.pow(1+w, 5-mid);          // TV Gordona dyskontowane jak FCFF roku 5
+  const ev = pv + pvTv;
+  return {pv, tv, pvTv, ev, share: toShare(ev)};
+}
+function exitMult(fc, w, m, mid){
+  const pv = pvFcff(fc,w,mid);
+  const tv = fc.ebitda[4]*m;
+  const pvTv = tv/Math.pow(1+w, 5);               // TV Exit zawsze na koniec roku +5
+  const ev = pv + pvTv;
+  return {pv, tv, pvTv, ev, share: toShare(ev)};
+}
+
+function run(st){
+  const sc = SCEN[st.scen], fc = forecast(sc);
+  const w = st.wacc, g = st.g, m = st.mult, mid = st.mid;
+  const G = gordon(fc,w,g,mid), E = exitMult(fc,w,m,mid);
+  const gS = G ? G.share : NaN;
+  const blend = D.wGordon*gS + (1-D.wGordon)*E.share;
+  const evBlend = D.wGordon*(G?G.ev:NaN) + (1-D.wGordon)*E.ev;
+
+  // siatki wrażliwości
+  const sw = D.sensStep, offs = [-2,-1,0,1,2];
+  const waccs = offs.map(k => w + k*sw.wacc), gs = offs.map(k => g + k*sw.g), ms = offs.map(k => Math.max(0, m + k*sw.mult));
+  const gridG = waccs.map(ww => gs.map(gg => { const r = gordon(fc,ww,gg,mid); return r ? r.share : NaN; }));
+  const gridE = waccs.map(ww => ms.map(mm => exitMult(fc,ww,mm,mid).share));
+  const mm = a => { const f = a.flat().filter(isFinite); return [Math.min(...f), Math.max(...f)]; };
+
+  const avg = a => a.reduce((x,y)=>x+y,0)/a.length;
+  const avgROIC = avg(fc.roic);
+  return {
+    sc, fc, w, g, m, mid, G, E, blend, evBlend,
+    tpG: target12(gS), tpE: target12(E.share), tpB: target12(blend),
+    rangeG: mm(gridG), rangeE: mm(gridE), gridG, gridE, waccs, gs, ms,
+    impliedMult: G ? G.tv/fc.ebitda[4] : NaN,
+    impliedG: (E.tv*w - fc.fcff[4])/(E.tv + fc.fcff[4]),
+    kpi: {
+      marginEbitda: [HIST.ebitda[2]/HIST.rev[2], avg(fc.ebitda.map((v,i)=>v/fc.rev[i]))],
+      marginEbit:   [HIST.ebit[2]/HIST.rev[2],   avg(fc.ebit.map((v,i)=>v/fc.rev[i]))],
+      marginFcff:   [HIST.fcff[2]/HIST.rev[2],   avg(fc.fcff.map((v,i)=>v/fc.rev[i]))],
+      conv:         [HIST.fcff[2]/HIST.ebitda[2],avg(fc.fcff.map((v,i)=>v/fc.ebitda[i]))],
+      roic:         [HIST.nopat[2]/D.ic0, avgROIC],
+      spread:       [HIST.nopat[2]/D.ic0 - w, avg(fc.roic.map(r=>r-w))],
+      fcfYield:     [HIST.fcff[2]/D.marketEV, fc.fcff[0]/D.marketEV],
+      revCagr:      [HIST.rev[2]/HIST.rev[1]-1, Math.pow(fc.rev[4]/HIST.rev[2],1/5)-1],
+      ndEbitda:     D.netDebt/HIST.ebitda[2],
+      evSales:      evBlend/fc.rev[0]
+    }
+  };
+}
+
+/* =========================================================
+   3. FORMATOWANIE (pl-PL: spacja tysięcy, przecinek dziesiętny)
+   ========================================================= */
+const NB = "\u00A0";
+function fmt(x, d=0){
+  if (x === null || !isFinite(x)) return "—";
+  let s = Math.abs(x).toFixed(d);
+  if (Number(s) === 0) x = 0;
+  let [i,f] = s.split(".");
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+  return (x<0 ? "−" : "") + i + (f ? ","+f : "");
+}
+const pct  = (x,d=1) => (x===null||!isFinite(x)) ? "—" : fmt(x*100,d)+"%";
+const spct = (x,d=1) => (x===null||!isFinite(x)) ? "—" : ((Number((x*100).toFixed(d))>0)?"+":"")+pct(x,d);
+const cls  = x => !isFinite(x) ? "" : (x>0.0005 ? "up" : (x<-0.0005 ? "down" : ""));
+const sp   = (x,d=1) => `<span class="${cls(x)}">${spct(x,d)}</span>`;
+function recOf(up){ return up >= D.buy ? ["KUPUJ","buy"] : (up <= D.sell ? ["SPRZEDAJ","sell"] : ["TRZYMAJ","hold"]); }
+
+/* =========================================================
+   4. RENDER: raport dla scenariusza bazowego (koniec okresu)
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const baseState = k => ({ scen:k, mid:0, wacc:D.wacc, g:SCEN[k].g, mult:SCEN[k].mult });
+let chFc, chRange;
+
+function render(){
+  const r = run(baseState("base"));
+  const tr = (r.tpB+D.dps)/D.price-1;
+
+  // wyniki wyceny
+  const row = (name, today, tp, tvShare, range, total) =>
+    `<tr${total?' class="total"':''}><td>${name}</td><td>${fmt(today,2)}</td><td>${sp(today/D.price-1)}</td><td>${fmt(tp,2)}</td><td>${sp(tp/D.price-1)}</td><td>${tvShare}</td><td>${range}</td></tr>`;
+  $("tblVal").tBodies[0].innerHTML =
+    row(`Gordon (g ${pct(r.g,1)})`, r.G.share, r.tpG, pct(r.G.pvTv/r.G.ev), `${fmt(r.rangeG[0],1)}–${fmt(r.rangeG[1],1)}`) +
+    row(`Exit Multiple (${fmt(r.m,1)}x)`, r.E.share, r.tpE, pct(r.E.pvTv/r.E.ev), `${fmt(r.rangeE[0],1)}–${fmt(r.rangeE[1],1)}`) +
+    row("DCF łączony 50/50", r.blend, r.tpB, pct((D.wGordon*r.G.pvTv+(1-D.wGordon)*r.E.pvTv)/r.evBlend), "", true) +
+    `<tr class="sub"><td>Kurs rynkowy</td><td>${fmt(D.price,2)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
+  $("valNotes").innerHTML =
+    `<span>Total Return 12M z dywidendą 4,40 PLN: ${sp(tr)}</span>` +
+    `<span>Test krzyżowy: Gordon implikuje ${fmt(r.impliedMult,1)}x EV/EBITDA, Exit implikuje g ${pct(r.impliedG,1)}</span>`;
+
+  // profil ryzyka i potencjału: scenariusze skrajne tylko jako kontekst
+  const sc = ["pes","base","opt"].map(k => ({ k, s:SCEN[k], r: k==="base" ? r : run(baseState(k)) }));
+  $("tblRisk").tBodies[0].innerHTML = sc.map(({k,s,r:x}) => {
+    const base = k === "base";
+    const name = base ? `<b>Bazowy</b> · moja rekomendacja <span class="badge hold">TRZYMAJ</span>` : s.name;
+    return `<tr${base?' class="total"':''}><td>${name}</td><td>${fmt(x.tpB,2)} PLN</td><td>${sp(x.tpB/D.price-1)}</td>` +
+      `<td class="xs">${pct(s.growth[0])}</td><td class="xs">${pct(s.margin[0])}</td><td class="xs">${pct(s.capex[0])}</td><td class="xs">${pct(s.g)}</td><td class="xs">${fmt(s.mult,1)}x</td></tr>`;
+  }).join("");
+  const bull = sc[2].r.tpB/D.price-1, bear = sc[0].r.tpB/D.price-1;
+  $("riskNote").innerHTML = `<span>Stosunek potencjału do ryzyka (Bull / Bear): <b>${fmt(bull/Math.abs(bear),2)}x</b>.</span>` +
+    `<span>Scenariusze skrajne traktuję wyłącznie jako kontekst ryzyka, a nie osobne rekomendacje.</span>`;
+
+  // wskaźniki
+  const k = r.kpi;
+  const kr = (n,a,b) => `<tr><td>${n}</td><td>${a}</td><td>${b}</td></tr>`;
+  $("tblKpi").tBodies[0].innerHTML =
+    kr("Wzrost przychodów (r/r · CAGR)", pct(k.revCagr[0]), pct(k.revCagr[1])) +
+    kr("Marża EBITDA", pct(k.marginEbitda[0]), pct(k.marginEbitda[1])) +
+    kr("Marża EBIT", pct(k.marginEbit[0]), pct(k.marginEbit[1])) +
+    kr("Marża FCFF", pct(k.marginFcff[0]), pct(k.marginFcff[1])) +
+    kr("FCFF / EBITDA", pct(k.conv[0]), pct(k.conv[1])) +
+    kr("ROIC", pct(k.roic[0]), pct(k.roic[1])) +
+    kr("Spread ROIC − WACC", sp(k.spread[0]), sp(k.spread[1])) +
+    kr("FCF yield (2025A · 2026P)", pct(k.fcfYield[0]), pct(k.fcfYield[1])) +
+    kr("Dług netto / EBITDA · EV / Sales 2026P", fmt(k.ndEbitda,1)+"x", fmt(k.evSales,1)+"x");
+
+  // most EV -> kapitał własny
+  const br = (n,a,b,cls) => `<tr${cls?` class="${cls}"`:''}><td>${n}</td><td>${a}</td><td>${b}</td></tr>`;
+  const eq = x => x.ev - D.netDebt - D.nci;
+  $("tblBridge").tBodies[0].innerHTML =
+    br("PV FCFF 2026P–2030P", fmt(r.G.pv), fmt(r.E.pv)) +
+    br("PV wartości rezydualnej", fmt(r.G.pvTv), fmt(r.E.pvTv)) +
+    br("Enterprise Value", fmt(r.G.ev), fmt(r.E.ev), "sub-b") +
+    br("(−) Dług netto", fmt(-D.netDebt), fmt(-D.netDebt)) +
+    br("(−) Udziały niekontrolujące", fmt(-D.nci), fmt(-D.nci)) +
+    br("Kapitał własny", fmt(eq(r.G)), fmt(eq(r.E)), "sub-b") +
+    br("Liczba akcji (mln szt.)", fmt(D.shares/1e6,2), fmt(D.shares/1e6,2)) +
+    br("Wartość 1 akcji dziś (PLN)", fmt(r.G.share,2), fmt(r.E.share,2), "total") +
+    br("Cena docelowa 12M (PLN)", fmt(r.tpG,2), fmt(r.tpE,2));
+
+  renderOps(r); renderSens(r); renderCharts(r);
+}
+
+function renderOps(r){
+  const fc = r.fc, H = HIST, yrs = [...D.hist.years, ...D.projYears];
+  const all = key => [...H[key], ...fc[key]];
+  const cell = (v,i,txt) => `<td class="${i<3?'col-hist':'col-proj'}">${txt!==undefined?txt:fmt(v)}</td>`;
+  const line = (name, arr, opt={}) => `<tr class="${opt.cls||''}"><td class="${opt.indent?'ind':''}">${name}</td>${arr.map((v,i)=>cell(v,i, opt.f?opt.f(v,i):undefined)).join("")}</tr>`;
+  const rev = all("rev"), ebitda = all("ebitda"), ebit = all("ebit"), fcff = all("fcff");
+  const growth = rev.map((v,i)=> i===0 ? NaN : v/rev[i-1]-1);
+  const roic = [NaN, NaN, H.nopat[2]/D.ic0, ...fc.roic];
+  const head = `<thead><tr><th>Pozycja (tys. PLN)</th>${yrs.map((y,i)=>`<th class="${i<3?'':'col-proj'}">${y}</th>`).join("")}</tr></thead>`;
+  $("tblOps").innerHTML = head + "<tbody>" +
+    line("Przychody ze sprzedaży", rev) +
+    line("Dynamika r/r", growth, {cls:"sub", indent:true, f:v=>pct(v)}) +
+    line("EBITDA", ebitda) +
+    line("Marża EBITDA", ebitda.map((v,i)=>v/rev[i]), {cls:"sub", indent:true, f:v=>pct(v)}) +
+    line("(−) Amortyzacja (D&amp;A)", all("da")) +
+    line("EBIT", ebit) +
+    line("NOPAT (CIT 19%)", all("nopat")) +
+    line("(−) CapEx", all("capex")) +
+    line("(−) Zmiana kapitału obrotowego (ΔNWC)", all("dnwc")) +
+    line("FCFF", fcff, {cls:"total"}) +
+    line("Marża FCFF", fcff.map((v,i)=>v/rev[i]), {cls:"sub", indent:true, f:v=>pct(v)}) +
+    line("ROIC", roic, {cls:"sub", indent:true, f:v=>pct(v)}) +
+    "</tbody>";
+}
+
+function tint(v){
+  if (!isFinite(v)) return "";
+  const d = v/D.price - 1, a = Math.min(Math.abs(d)/0.30, 1)*0.26;
+  if (Math.abs(d) < 0.02) return "";
+  return d>0 ? `background:rgba(47,111,78,${a.toFixed(3)})` : `background:rgba(138,44,59,${a.toFixed(3)})`;
+}
+function sensTable(id, cornerLbl, cols, colFmt, grid, waccs){
+  const head = `<thead><tr><th>${cornerLbl}</th>${cols.map(c=>`<th>${colFmt(c)}</th>`).join("")}</tr></thead>`;
+  const body = waccs.map((w,i)=>`<tr><th class="rowh">${pct(w,2)}</th>${grid[i].map((v,j)=>`<td class="cell${i===2&&j===2?' center':''}" style="${tint(v)}">${fmt(v,1)}</td>`).join("")}</tr>`).join("");
+  $(id).innerHTML = head + "<tbody>" + body + "</tbody>";
+}
+function renderSens(r){
+  sensTable("sensG", "WACC \\ g", r.gs, c=>pct(c,2), r.gridG, r.waccs);
+  sensTable("sensE", "WACC \\ EV/EBITDA", r.ms, c=>fmt(c,1)+"x", r.gridE, r.waccs);
+  // tabela założeń scenariuszy
+  const keys = [["Wzrost r/r","growth"],["Marża EBITDA","margin"],["D&amp;A / przychody","da"],["CapEx / przychody","capex"],["ΔNWC / Δprzychody","nwc"]];
+  const order = ["pes","base","opt"];
+  const short = {pes:"Pesym.", base:"Bazowy", opt:"Optym."};
+  const th = order.map(s=>`<th class="${s==="base"?'on':''}">${short[s]}</th>`).join("");
+  const td = (s,txt) => `<td class="${s==="base"?'on':''}">${txt}</td>`;
+  $("tblScen").innerHTML = `<thead><tr><th>Parametr</th>${th}</tr></thead><tbody>` +
+    keys.map(([n,k])=>`<tr><td>${n}</td>${order.map(s=>td(s,pct(SCEN[s][k][0]))).join("")}</tr>`).join("") +
+    `<tr><td>Stopa g (Gordon)</td>${order.map(s=>td(s,pct(SCEN[s].g))).join("")}</tr>` +
+    `<tr><td>Exit EV / EBITDA</td>${order.map(s=>td(s,fmt(SCEN[s].mult,1)+"x")).join("")}</tr></tbody>`;
+}
+
+/* ---------- wykresy ---------- */
+const C = { green:"#2C4A3E", sage:"#9DB5A8", histE:"#AEBDB5", histF:"#D5DDD8", grid:"#E6EAE8", ink:"#1F2933", muted:"#5B6770", hold:"#9A6A12" };
+if (window.Chart){
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = C.muted;
+}
+const tipNum = (v,d=0) => fmt(v,d);
+
+// plugin: linia kursu + znacznik wyceny bazowej + etykiety min/max
+const rangePlugin = {
+  id:"rangeMarks",
+  afterDatasetsDraw(chart){
+    const meta = chart.getDatasetMeta(0), x = chart.scales.x, area = chart.chartArea, ctx = chart.ctx;
+    const extra = chart.options.plugins.rangeMarks; if(!extra) return;
+    ctx.save();
+    meta.data.forEach((bar, i) => {
+      const b = extra.base[i]; if (!isFinite(b)) return;
+      const px = x.getPixelForValue(b), h = bar.height;
+      ctx.fillStyle = C.ink; ctx.fillRect(px-1.5, bar.y-h/2-4, 3, h+8);
+      // etykieta po stronie odległej od linii kursu, żeby nigdy jej nie przecinała
+      const left = b <= D.price;
+      ctx.font = "600 12px " + Chart.defaults.font.family; ctx.textAlign = left ? "right" : "left"; ctx.fillStyle = C.ink;
+      ctx.fillText(fmt(b,2), px + (left ? -6 : 6), bar.y-h/2-7);
+      const [mn,mx] = chart.data.datasets[0].data[i];
+      ctx.font = "500 11.5px " + Chart.defaults.font.family; ctx.fillStyle = C.muted; ctx.textBaseline = "middle";
+      ctx.textAlign = "right"; ctx.fillText(fmt(mn,1), x.getPixelForValue(mn)-6, bar.y);
+      ctx.textAlign = "left";  ctx.fillText(fmt(mx,1), x.getPixelForValue(mx)+6, bar.y);
+      ctx.textBaseline = "alphabetic";
+    });
+    const pp = x.getPixelForValue(D.price);
+    ctx.strokeStyle = C.hold; ctx.lineWidth = 2; ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(pp, area.top); ctx.lineTo(pp, area.bottom); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.hold; ctx.font = "600 11.5px " + Chart.defaults.font.family; ctx.textAlign = "center";
+    ctx.fillText("Kurs " + fmt(D.price,2), pp, area.top - 6);
+    ctx.restore();
+  }
+};
+
+function renderCharts(r){
+  if (!window.Chart) return;
+  const labels = [...D.hist.years, ...D.projYears];
+  const ebitda = [...HIST.ebitda, ...r.fc.ebitda], fcff = [...HIST.fcff, ...r.fc.fcff];
+  const colE = labels.map((_,i)=> i<3 ? C.histE : C.green), colF = labels.map((_,i)=> i<3 ? C.histF : C.sage);
+  if (!chFc){
+    chFc = new Chart($("chFc"), {
+      type:"bar",
+      data:{ labels, datasets:[
+        { label:"EBITDA", data:ebitda, backgroundColor:colE, borderRadius:3, maxBarThickness:28 },
+        { label:"FCFF",   data:fcff,   backgroundColor:colF, borderRadius:3, maxBarThickness:28 } ]},
+      options:{ responsive:true, maintainAspectRatio:false, animation:{duration:250},
+        plugins:{ legend:{display:false},
+          tooltip:{ callbacks:{ label:c=>`${c.dataset.label}: ${tipNum(c.parsed.y)} tys. PLN`,
+            afterBody:items=>{ const i=items[0].dataIndex; return `Konwersja FCFF/EBITDA: ${pct(fcff[i]/ebitda[i])}`; } } } },
+        scales:{ x:{ grid:{display:false} },
+          y:{ beginAtZero:true, grid:{color:C.grid}, border:{display:false}, ticks:{ callback:v=>fmt(v/1000)+" mln" } } } }
+    });
+  } else {
+    chFc.data.datasets[0].data = ebitda; chFc.data.datasets[1].data = fcff;
+    chFc.data.datasets[0].backgroundColor = colE; chFc.data.datasets[1].backgroundColor = colF;
+    chFc.options.plugins.tooltip.callbacks.afterBody = items=>{ const i=items[0].dataIndex; return `Konwersja FCFF/EBITDA: ${pct(fcff[i]/ebitda[i])}`; };
+    chFc.update();
+  }
+
+  const rd = [r.rangeG, r.rangeE], base = [r.G?r.G.share:NaN, r.E.share];
+  const all = [...r.rangeG, ...r.rangeE, D.price].filter(isFinite);
+  const lo = Math.floor((Math.min(...all)-15)/10)*10, hi = Math.ceil((Math.max(...all)+15)/10)*10;
+  if (!chRange){
+    chRange = new Chart($("chRange"), {
+      type:"bar", plugins:[rangePlugin],
+      data:{ labels:["Metoda Gordona","Exit Multiple"], datasets:[{ label:"Przedział", data:rd, backgroundColor:"#C9D6CF", borderColor:C.green, borderWidth:1, borderSkipped:false, borderRadius:4, barPercentage:.5, categoryPercentage:.8 }]},
+      options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false, animation:{duration:250},
+        layout:{ padding:{ top:22, left:4, right:8 } },
+        plugins:{ legend:{display:false}, rangeMarks:{ base },
+          tooltip:{ callbacks:{ label:c=>{ const [a,b]=c.raw; return [`Min: ${fmt(a,2)} PLN`, `Bazowa: ${fmt(chRange.options.plugins.rangeMarks.base[c.dataIndex],2)} PLN`, `Max: ${fmt(b,2)} PLN`, `Kurs: ${fmt(D.price,2)} PLN`]; } } } },
+        scales:{ x:{ min:lo, max:hi, grid:{color:C.grid}, border:{display:false}, ticks:{ callback:v=>fmt(v) } },
+                 y:{ grid:{display:false}, ticks:{ color:C.ink, font:{ weight:600 } } } } }
+    });
+  } else {
+    chRange.data.datasets[0].data = rd; chRange.options.plugins.rangeMarks.base = base;
+    chRange.options.scales.x.min = lo; chRange.options.scales.x.max = hi; chRange.update();
+  }
+}
+
+render();
+// eksport do testów w konsoli: DCF.run({scen:"base",mid:0,wacc:DCF.D.wacc,g:.025,mult:8.5})
+window.DCF = { D, SCEN, run };
+})();
+</script>
+</body>
+</html>
