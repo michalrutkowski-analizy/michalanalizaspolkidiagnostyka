@@ -1,11 +1,11 @@
 # Diagnostyka S.A. (GPW: DIA): wycena DCF, model v4
 
-**[Raport online (GitHub Pages)](https://michalrutkowski-analizy.github.io/michalanalizaspolkidiagnostyka/)** · [Model w Google Sheets]([WKLEJ_LINK_DO_GOOGLE_SHEETS]) · [Pobierz Excel (.xlsx)](Model_DCF_Diagnostyka_Pro_v4.xlsx) · [LinkedIn](https://www.linkedin.com/in/michalrutkowski1)
+**[Raport online (GitHub Pages)](https://michalrutkowski-analizy.github.io/michalanalizaspolkidiagnostyka/)** · [Pobierz Excel (.xlsx)](Model_DCF_Diagnostyka_Pro_v4.xlsx) · [LinkedIn](https://www.linkedin.com/in/michalrutkowski1)
 
 Moja wycena Diagnostyki metodą DCF (FCFF), stan na grudzień 2026 r. Wersja v4 powstała po audycie metodologicznym. Uwzględnia raport za H1 2026 i konferencję wynikową za Q3 2026 (27.11.2026), m.in. MSSF 16, sytuację w NFZ i rozwój aplikacji D+.
 
 - **Strona** to zwięzły raport z moją wyceną w scenariuszu bazowym.
-- **Excel / Google Sheets** to pełny model do edycji. Ma 3 scenariusze, założenia zmieniane rok po roku i przełącznik dyskontowania Mid-Year.
+- **Excel** to pełny model do edycji. Ma 3 scenariusze, założenia zmieniane rok po roku i przełącznik dyskontowania Mid-Year.
 
 Rok 0 to szacunek 2026E (na bazie 9M 2026), a prognoza obejmuje 2027P–2031P. Wartość dziś liczę na grudzień 2026, a cenę docelową 12M na grudzień 2027.
 
