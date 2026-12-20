@@ -1,6 +1,6 @@
 # Diagnostyka S.A. (GPW: DIAG): wycena DCF
 
-**[Raport online (GitHub Pages)](https://rutla7.github.io/michalanalizaspolkidiagnostyka/)** · [Model w Google Sheets]([WKLEJ_LINK_DO_GOOGLE_SHEETS]) · [Pobierz Excel (.xlsx)](Model_DCF_Diagnostyka_Pro_v3.xlsx) · [LinkedIn](https://www.linkedin.com/in/michalrutkowski1)
+**[Raport online (GitHub Pages)](https://michalrutkowski-analizy.github.io/michalanalizaspolkidiagnostyka/)** · [Model w Google Sheets]([WKLEJ_LINK_DO_GOOGLE_SHEETS]) · [Pobierz Excel (.xlsx)](Model_DCF_Diagnostyka_Pro_v3.xlsx) · [LinkedIn](https://www.linkedin.com/in/michalrutkowski1)
 
 Moja wycena Diagnostyki metodą DCF (FCFF), na danych za 2023–2025 i raportach z 2026 r.
 
