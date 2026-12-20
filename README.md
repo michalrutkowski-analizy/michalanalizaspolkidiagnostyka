@@ -33,7 +33,7 @@ Stosunek potencjału do ryzyka (Bull / Bear): 1,89x.
 
 - **Wzrost 8% r/r.** W Q3 2026 przychody urosły o 11% r/r przy wolumenie badań +2,5%, więc większość wzrostu robi dziś cena. Pacjenci przechodzą z NFZ do sektora prywatnego (B2C +13,6% vs B2B +9,5%). Nie modeluję nieogłoszonych przejęć.
 - **Marża EBITDA 23%.** W Q3 2026 marża spadła do ok. 22,4% przez podwyżki płac. Zarząd widzi dno, ale nie zakładam powrotu do 25,6% z 2024 r.
-- **CapEx z odtworzeniem leasingu (MSSF 16) = D&A = 8,5% przychodów.** W H1 2026 CapEx i spłata leasingu wyniosły razem 10,2% przychodów, a w latach 2027–2028 dochodzą chmura medyczna/AI i nowe laboratoria.
+- **CapEx z odtworzeniem leasingu (MSSF 16) = D&A = 8,5% przychodów.** W H1 2026 CapEx i spłata leasingu wyniosły razem 10,2% przychodów. Przejściowe inwestycje w laboratoria (Gliwice, Trójmiasto) i prywatną chmurę/AI (częściowo pokryte dotacją 51 mln PLN z programu STEP) mogą okresowo podbić nakłady w latach 2027–2028. W bazowym modelu przyjmuję jednak uśredniony w cyklu 5-letnim całkowity CapEx na poziomie 8,5% (= D&A). Test górki CapEx w wybranych latach można zrobić w arkuszu Excel.
 - **ΔNWC 6%, CIT 19%.** Należności wzrosły w Q3 do 365 mln PLN (zatory w NFZ, KSeF).
 - **g = 2,5%, Exit 8,5x (dziś 9,8x EV/EBITDA 2026E).** Cała działalność jest w Polsce i nie ma planów ekspansji zagranicznej. Gordon implikuje 7,4x EV/EBITDA, a Exit implikuje g 3,35%.
 - **Bilans 2026/Q3.** Dług netto 1 206 mln PLN (1,99x EBITDA, refinansowanie w 2027 r.), NCI 28,6 mln PLN.
