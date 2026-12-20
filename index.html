@@ -247,9 +247,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
     <div class="cols">
       <div>
         <h2>EBITDA i FCFF</h2>
-        <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">tys. PLN, historia i szacunek 2026E wyszarzone</span></p>
+        <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">mln PLN · historia i szacunek 2026E vs prognoza</span></p>
         <div class="chart-box"><canvas id="chFc" role="img" aria-label="EBITDA i FCFF 2024A–2031P"></canvas></div>
-        <div class="legend"><span><i style="background:#2C4A3E"></i>EBITDA</span><span><i style="background:#9DB5A8"></i>FCFF</span><span><i style="background:#D5DDD8"></i>2024A–2026E</span></div>
+        <div class="legend"><span><i style="background:#2C4A3E"></i>EBITDA</span><span><i style="background:#C9A24D"></i>FCFF</span><span><i style="background:rgba(44,74,62,.38)"></i>jaśniej: 2024A–2026E</span></div>
       </div>
       <div>
         <h2>Przedział wyceny 1 akcji dziś</h2>
@@ -625,7 +625,23 @@ function renderSens(r){
 }
 
 /* ---------- wykresy ---------- */
-const C = { green:"#2C4A3E", sage:"#9DB5A8", histE:"#AEBDB5", histF:"#D5DDD8", grid:"#E6EAE8", ink:"#1F2933", muted:"#5B6770", hold:"#9A6A12" };
+const C = { green:"#2C4A3E", sage:"#C9A24D", histE:"rgba(44,74,62,.38)", histF:"rgba(201,162,77,.38)", grid:"#E6EAE8", ink:"#1F2933", muted:"#5B6770", hold:"#9A6A12" };
+
+// plugin: przerywana linia między szacunkiem 2026E a prognozą + podpisy obu części
+const splitPlugin = {
+  id:"histSplit",
+  afterDatasetsDraw(chart){
+    const x = chart.scales.x, a = chart.chartArea, ctx = chart.ctx;
+    const px = (x.getPixelForValue(2) + x.getPixelForValue(3)) / 2;
+    ctx.save();
+    ctx.strokeStyle = C.muted; ctx.lineWidth = 1; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(px, a.top - 14); ctx.lineTo(px, a.bottom); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = "500 11.5px " + Chart.defaults.font.family; ctx.fillStyle = C.muted; ctx.textBaseline = "middle";
+    ctx.textAlign = "right"; ctx.fillText("historia", px - 6, a.top - 8);
+    ctx.textAlign = "left";  ctx.fillText("prognoza", px + 6, a.top - 8);
+    ctx.restore();
+  }
+};
 if (window.Chart){
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
   Chart.defaults.font.size = 12;
@@ -667,19 +683,23 @@ function renderCharts(r){
   if (!window.Chart) return;
   const labels = [...D.hist.years, ...D.projYears];
   const ebitda = [...HIST.ebitda, ...r.fc.ebitda], fcff = [...HIST.fcff, ...r.fc.fcff];
+  // te same barwy serii w całym okresie; historia i szacunek 2026E tylko jaśniejsze
   const colE = labels.map((_,i)=> i<3 ? C.histE : C.green), colF = labels.map((_,i)=> i<3 ? C.histF : C.sage);
+  const narrow = $("chFc").parentNode.clientWidth < 480;
   if (!chFc){
     chFc = new Chart($("chFc"), {
-      type:"bar",
+      type:"bar", plugins:[splitPlugin],
       data:{ labels, datasets:[
         { label:"EBITDA", data:ebitda, backgroundColor:colE, borderRadius:3, maxBarThickness:28 },
         { label:"FCFF",   data:fcff,   backgroundColor:colF, borderRadius:3, maxBarThickness:28 } ]},
       options:{ responsive:true, maintainAspectRatio:false, animation:{duration:250},
+        layout:{ padding:{ top:20 } },
         plugins:{ legend:{display:false},
-          tooltip:{ callbacks:{ label:c=>`${c.dataset.label}: ${tipNum(c.parsed.y)} tys. PLN`,
+          tooltip:{ callbacks:{ label:c=>`${c.dataset.label}: ${fmt(c.parsed.y/1000,1)} mln PLN`,
             afterBody:items=>{ const i=items[0].dataIndex; return `Konwersja FCFF/EBITDA: ${pct(fcff[i]/ebitda[i])}`; } } } },
-        scales:{ x:{ grid:{display:false} },
-          y:{ beginAtZero:true, grid:{color:C.grid}, border:{display:false}, ticks:{ callback:v=>fmt(v/1000)+" mln" } } } }
+        scales:{ x:{ grid:{display:false}, ticks:{ maxRotation:0, autoSkip:false, font:{ size: narrow ? 10.5 : 12 },
+                     callback:(v,i)=> narrow ? "’"+labels[i].slice(2) : labels[i] } },
+          y:{ beginAtZero:true, grid:{color:C.grid}, border:{display:false}, ticks:{ maxTicksLimit:6, callback:v=>fmt(v/1000) } } } }
     });
   } else {
     chFc.data.datasets[0].data = ebitda; chFc.data.datasets[1].data = fcff;
@@ -690,7 +710,8 @@ function renderCharts(r){
 
   const rd = [r.rangeG, r.rangeE], base = [r.G?r.G.share:NaN, r.E.share];
   const all = [...r.rangeG, ...r.rangeE, D.price].filter(isFinite);
-  const lo = Math.floor((Math.min(...all)-15)/20)*20, hi = Math.ceil((Math.max(...all)+15)/20)*20;
+  const step = $("chRange").parentNode.clientWidth < 480 ? 40 : 20;
+  const lo = Math.floor((Math.min(...all)-15)/step)*step, hi = Math.ceil((Math.max(...all)+15)/step)*step;
   if (!chRange){
     chRange = new Chart($("chRange"), {
       type:"bar", plugins:[rangePlugin],
@@ -699,7 +720,7 @@ function renderCharts(r){
         layout:{ padding:{ top:22, left:4, right:8 } },
         plugins:{ legend:{display:false}, rangeMarks:{ base },
           tooltip:{ callbacks:{ label:c=>{ const [a,b]=c.raw; return [`Min: ${fmt(a,2)} PLN`, `Bazowa: ${fmt(chRange.options.plugins.rangeMarks.base[c.dataIndex],2)} PLN`, `Max: ${fmt(b,2)} PLN`, `Kurs: ${fmt(D.price,2)} PLN`]; } } } },
-        scales:{ x:{ min:lo, max:hi, grid:{color:C.grid}, border:{display:false}, ticks:{ stepSize:20, callback:v=>fmt(v) } },
+        scales:{ x:{ min:lo, max:hi, grid:{color:C.grid}, border:{display:false}, ticks:{ stepSize:step, callback:v=>fmt(v) } },
                  y:{ grid:{display:false}, ticks:{ color:C.ink, font:{ weight:600 } } } } }
     });
   } else {
