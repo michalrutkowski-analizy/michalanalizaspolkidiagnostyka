@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostyka (DIAG) — wycena DCF</title>
-<meta name="description" content="Mój model wyceny DCF spółki Diagnostyka S.A. (GPW: DIAG) z interaktywnym panelem: trzy scenariusze, WACC, metoda Gordona i Exit Multiple, cena docelowa 12M i analiza wrażliwości.">
-<meta property="og:title" content="Diagnostyka (DIAG) — wycena DCF">
-<meta property="og:description" content="Cena docelowa 12M: 146,24 PLN · TRZYMAJ · WACC 9,42% · śr. ROIC 5Y 22,9%">
+<title>Diagnostyka (DIA) — wycena DCF</title>
+<meta name="description" content="Raport z mojej wyceny DCF spółki Diagnostyka S.A. (GPW: DIA), model v4 po wynikach H1 i Q3 2026: scenariusz bazowy, WACC, metoda Gordona i Exit Multiple, cena docelowa 12M i analiza wrażliwości.">
+<meta property="og:title" content="Diagnostyka (DIA) — wycena DCF">
+<meta property="og:description" content="TRZYMAJ · cena docelowa 12M: 155,74 PLN · WACC 9,32% · śr. ROIC 5Y 21,8%">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -153,47 +153,47 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
 <body>
 
 <header class="wrap">
-  <p class="meta"><b>Diagnostyka S.A. (GPW: DIAG)</b> · raport z wyceny · grudzień 2026</p>
+  <p class="meta"><b>Diagnostyka S.A. (GPW: DIA)</b> · raport z wyceny · grudzień 2026 · model v4 (po H1 i Q3 2026)</p>
   <h1>Diagnostyka: bardzo dobry biznes, ale większość atutów jest już w cenie</h1>
-  <p class="rec">Moja rekomendacja (scenariusz bazowy): <span class="badge hold">TRZYMAJ</span> <span class="rec-tp">cena docelowa 12M <b class="tnum">146,24 PLN</b> <span class="tnum">(<span class="up">+2,0%</span> vs kurs 143,40 PLN, z dywidendą <span class="up">+5,0%</span>)</span></span></p>
+  <p class="rec">Moja rekomendacja (scenariusz bazowy): <span class="badge hold">TRZYMAJ</span> <span class="rec-tp">cena docelowa 12M <b class="tnum">155,74 PLN</b> <span class="tnum">(<span class="up">+8,6%</span> vs kurs 143,40 PLN, z dywidendą <span class="up">+11,7%</span>)</span></span></p>
   <div class="links">
     <a class="btn primary" href="[WKLEJ_LINK_DO_GOOGLE_SHEETS]" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
       Model w Google Sheets</a>
-    <a class="btn" href="Model_DCF_Diagnostyka_Pro_v3.xlsx" download>
+    <a class="btn" href="Model_DCF_Diagnostyka_Pro_v4.xlsx" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
       Pobierz Excel (.xlsx)</a>
     <a class="btn" href="https://www.linkedin.com/in/michalrutkowski1" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg>
       LinkedIn</a>
   </div>
-  <p class="hint">Chcesz przetestować własne założenia, edytować pojedyncze lata lub włączyć dyskontowanie Mid-Year? Otwórz dynamiczny model w Google Sheets albo pobierz plik Excel.</p>
+  <p class="hint">Chcesz przetestować własne założenia, zmienić pojedyncze lata lub przełączyć dyskontowanie na Mid-Year? Otwórz dynamiczny model w Google Sheets lub pobierz plik Excel (.xlsx).</p>
 </header>
 
 <div class="strip"><div class="wrap">
   <div class="strip-in">
     <div class="fig">
       <div class="l">Cena docelowa 12M</div>
-      <div class="v">146,24<small>PLN</small></div>
-      <div class="s">wartość dziś × (1 + Ke) − DPS</div>
+      <div class="v">155,74<small>PLN</small></div>
+      <div class="s">grudzień 2027 · wartość × (1 + Ke) − DPS</div>
     </div>
     <div class="fig">
-      <div class="l">Wartość dziś</div>
-      <div class="v">136,56<small>PLN</small></div>
-      <div class="s">vs kurs <span class="down">−4,8%</span></div>
+      <div class="l">Wartość godziwa dziś</div>
+      <div class="v">145,18<small>PLN</small></div>
+      <div class="s">grudzień 2026 · vs kurs <span class="up">+1,2%</span></div>
     </div>
     <div class="fig">
       <div class="l">WACC</div>
-      <div class="v">9,42<small>%</small></div>
+      <div class="v">9,32<small>%</small></div>
       <div class="s">Ke 10,31% · Kd(1−T) 5,43%</div>
     </div>
     <div class="fig">
       <div class="l">Średni ROIC 5Y</div>
-      <div class="v">22,9<small>%</small></div>
-      <div class="s">2025A: 19,3%</div>
+      <div class="v">21,8<small>%</small></div>
+      <div class="s">2026E: 17,3% · spread +12,5 p.p.</div>
     </div>
   </div>
-  <p class="ctx tnum">Kurs 143,40 PLN · kapitalizacja 4 840,7 mln PLN · EV 5 921,7 mln PLN · dług netto/EBITDA 1,8x · DPS 4,40 PLN / 3,1%</p>
+  <p class="ctx tnum">Kurs: 143,40 PLN · Kapitalizacja: 4 840,7 mln PLN · EV: 6 075,3 mln PLN · Dług netto/EBITDA: 1,99x · Prognoz. DPS 2027E: 4,40 PLN / 3,1%</p>
 </div></div>
 
 <main class="wrap">
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
   <section id="wycena">
     <div class="sec-head">
       <h2>Wycena: scenariusz bazowy</h2>
-      <p>Koniec okresu · WACC 9,42% · g 2,5% · Exit 8,5x EV/EBITDA · DCF 50% Gordon / 50% Exit</p>
+      <p>Koniec okresu · WACC 9,32% · g 2,5% · Exit 8,5x EV/EBITDA · DCF 50% Gordon / 50% Exit</p>
     </div>
     <div class="tbl">
       <table id="tblVal" aria-label="Wyniki wyceny">
@@ -222,10 +222,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
 
     <div class="cols" style="margin-top:8px">
       <div>
-        <div class="sub-title">Wskaźniki: 2025A vs. średnia z prognozy</div>
+        <div class="sub-title">Wskaźniki: 2026E vs. średnia 2027P–2031P</div>
         <div class="tbl">
           <table id="tblKpi" aria-label="Kluczowe wskaźniki">
-            <thead><tr><th>Wskaźnik</th><th>2025A</th><th>Prognoza 5Y</th></tr></thead>
+            <thead><tr><th>Wskaźnik</th><th>2026E</th><th>2027P–31P</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -241,7 +241,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
       </div>
     </div>
 
-    <div class="sub-title">Model operacyjny i FCFF (tys. PLN) <span>2023A–2025A historia · 2026P–2030P prognoza</span></div>
+    <div class="sub-title">Model operacyjny i FCFF (tys. PLN) <span>A/E historia · P prognoza</span></div>
     <div class="tbl"><table id="tblOps" aria-label="Model operacyjny"></table></div>
   </section>
 
@@ -249,12 +249,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
     <div class="cols">
       <div>
         <h2>EBITDA i FCFF</h2>
-        <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">tys. PLN, lata historyczne wyszarzone</span></p>
-        <div class="chart-box"><canvas id="chFc" role="img" aria-label="EBITDA i FCFF 2023A–2030P"></canvas></div>
-        <div class="legend"><span><i style="background:#2C4A3E"></i>EBITDA</span><span><i style="background:#9DB5A8"></i>FCFF</span><span><i style="background:#D5DDD8"></i>2023A–2025A</span></div>
+        <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">tys. PLN, historia i szacunek 2026E wyszarzone</span></p>
+        <div class="chart-box"><canvas id="chFc" role="img" aria-label="EBITDA i FCFF 2024A–2031P"></canvas></div>
+        <div class="legend"><span><i style="background:#2C4A3E"></i>EBITDA</span><span><i style="background:#9DB5A8"></i>FCFF</span><span><i style="background:#D5DDD8"></i>2024A–2026E</span></div>
       </div>
       <div>
-        <h2>Przedział wyceny vs. kurs</h2>
+        <h2>Przedział wyceny 1 akcji dziś</h2>
         <p class="sec-head" style="margin:0 0 12px"><span style="color:var(--muted);font-size:13.5px">PLN na akcję, min–max z tabel wrażliwości</span></p>
         <div class="chart-box"><canvas id="chRange" role="img" aria-label="Przedział wyceny metodą Gordona i Exit Multiple na tle kursu"></canvas></div>
         <div class="legend"><span><i style="background:#C9D6CF;border:1px solid #2C4A3E"></i>Przedział</span><span><i class="tick"></i>Wycena bazowa</span><span><i class="line"></i>Kurs 143,40 PLN</span></div>
@@ -271,31 +271,34 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
     <div class="note">
       <dl style="margin:0">
         <div class="pt">
-          <dt>Pozycja rynkowa i aplikacja</dt>
-          <dd><p>Diagnostyka zbudowała sobie wyraźną fosę. Wejście na rynek diagnostyki na taką skalę ma wysoką barierę, a pozycja lidera daje jej sporą przewagę. Ważnym elementem jest też aplikacja mobilna, która buduje zaufanie i skłania pacjentów do powrotu przy kolejnych badaniach. Jednorazowe wizyty zamieniają się w ten sposób w długotrwałe relacje.</p>
-          <p>Jakość tego biznesu widać w zwrocie z kapitału: ROIC wyniósł <b>19,3%</b> w 2025 r., a w 5-letniej prognozie rośnie średnio do <b>22,9%</b> (przy WACC <b>9,42%</b>).</p></dd>
+          <dt>Pozycja rynkowa, skala i aplikacja D+</dt>
+          <dd><p>Diagnostyka zbudowała sobie w Polsce bardzo mocną fosę w modelu hub-and-spoke: około 1&nbsp;300 własnych punktów pobrań (80% Polaków ma któryś w promieniu 10&nbsp;km), 157 laboratoriów, 28 pracowni diagnostyki obrazowej i ponad 4&nbsp;300 badań w ofercie. Przychody są dobrze rozłożone między B2B (~63%, m.in. szpitale i prywatne sieci) i B2C (~37%).</p>
+          <p>Coraz mocniejszym motorem w B2C jest aplikacja mobilna <b>D+</b>. Ma już ponad <b>1&nbsp;mln użytkowników</b> i generuje <b>ponad 25&nbsp;mln PLN sprzedaży miesięcznie</b>. Buduje zaufanie i skłania pacjentów do powrotu. Na przełomie 2026/2027 r. startuje wersja 3.0 z certyfikacją medyczną, a zarząd celuje w 3&nbsp;mln użytkowników w połowie 2027 r. Spółkę wspiera stabilny akcjonariat założycieli (64,1% głosów) i wzmocniony zarząd (nowy CFO z LUX MED).</p>
+          <p>Jakość biznesu widać w zwrocie z kapitału: ROIC w bazie 2026E to <b>17,3%</b>, a w 5-letniej prognozie średnio <b>21,8%</b> (przy WACC <b>9,32%</b>).</p></dd>
         </div>
         <div class="pt">
           <dt>Wzrost przychodów<span>8,0% r/r w bazowym</span></dt>
-          <dd><p>Tempo powyżej <b>23%</b> z lat 2024–2025 (+22,8% i +23,6% r/r) nie jest do utrzymania w dłuższym terminie. Wtedy wynik mocno napędzały przejęcia oraz wysoka inflacja, która wymuszała podwyżki cen. W bazowym scenariuszu zakładam bardziej realistyczny wzrost organiczny na poziomie ok. <b>8%</b> rocznie (z 2,41 do 3,54&nbsp;mld&nbsp;PLN w 2030P). Wspiera go starzenie się społeczeństwa i rosnąca liczba badań na pacjenta.</p></dd>
+          <dd><p>Tempo powyżej 23% z lat 2024–2025 wyraźnie już wyhamowało. W Q3 2026 przychody wzrosły o <b>+11% r/r</b> (do ok. 680&nbsp;mln PLN, w całości organicznie), przy wolumenie badań rosnącym zaledwie o <b>+2,5% r/r</b>. Około 3/4 wzrostu robi dziś cena: w B2C spółka podnosi cenniki lekko powyżej inflacji, żeby gonić koszty płac, a w B2B ceny stoją i liczy się miks.</p>
+          <p>Sytuacja w NFZ ciąży segmentowi publicznemu, ale działa naturalny bufor, bo pacjenci przechodzą do sektora prywatnego (w Q3 B2C urosło o +13,6% vs B2B +9,5%). Na lata 2027P–2031P przyjmuję realistyczne <b>8% wzrostu organicznego rocznie</b> (2,71 → 3,98&nbsp;mld PLN), wspierane demografią, badaniami genetycznymi i rozwojem B2C. Zgodnie ze standardem DCF nie modeluję przyszłych, nieogłoszonych przejęć. M&amp;A (m.in. AidPort i Genomed w 2026 r.) to stały element strategii, ale traktuję je jako opcję wzrostową.</p></dd>
         </div>
         <div class="pt">
-          <dt>Marża, CapEx i kapitał obrotowy<span>EBITDA 23,0% · CapEx 7,5% · ΔNWC 6,0%</span></dt>
-          <dd><p>Cały sektor jest w fazie intensywnego rozwoju i Diagnostyka nadal inwestuje w skalę. Same zakupy sprzętu i rozbudowa laboratoriów obciążają jednak przepływy w linii <b>CapEx</b>. Przyjmuję <b>7,5%</b> przychodów, czyli nieco powyżej ostatnich 4 kwartałów (7,0%) i poniżej szczytu 8,5% z 2025 r.</p>
-          <p>Na poziomie operacyjnym presja płacowa w ochronie zdrowia utrzyma marżę EBITDA poniżej poziomów z lat 2024–2025 (24,2–25,6%). Nie zakładam jednak jej głębokiego spadku i zostawiam ją na obecnym poziomie ok. <b>23,0%</b>, zbieżnym z ostatnimi 4 kwartałami. Amortyzacja to <b>8,5%</b> przychodów, a ΔNWC <b>6,0%</b> przyrostu sprzedaży, z buforem na wolniejszy spływ należności ze szpitali i NFZ.</p></dd>
+          <dt>Marża, CapEx i kapitał obrotowy<span>EBITDA 23,0% · CapEx z MSSF 16 8,5% · ΔNWC 6,0%</span></dt>
+          <dd><p>Pod presją ustawowych podwyżek płac w ochronie zdrowia (+9% w lipcu), kosztów materiałów i usług obcych marża EBITDA spadła w Q2 do 22,6%, a w Q3 2026 do ok. <b>22,4%</b> (recurring EBITDA 152,5&nbsp;mln PLN, +2% r/r). Zarząd ocenia, że erozja marży osiągnęła dno, i na 2027 r. stawia na dyscyplinę kosztową oraz optymalizację sieci. W bazowym scenariuszu ostrożnie nie zakładam powrotu do szczytu z 2024 r. (25,6%) i utrzymuję marżę na poziomie <b>23,0%</b>.</p>
+          <p>W H1 2026 gotówkowy CapEx (67&nbsp;mln PLN) plus spłata kapitału leasingu MSSF 16 (71,2&nbsp;mln PLN) wyniosły łącznie <b>10,2% przychodów</b> (119% amortyzacji). W latach 2027–2028 CapEx lekko podbiją jeszcze projekt prywatnej chmury medycznej i AI (mimo 51&nbsp;mln PLN dotacji z programu STEP) oraz nowe laboratoria w Gliwicach i Trójmieście. Dlatego w prognozie i w wartości rezydualnej zrównuję całkowity CapEx (z odtworzeniem leasingu) z amortyzacją na poziomie <b>8,5%</b> przychodów.</p>
+          <p>Przyjmuję też ostrożne ΔNWC na poziomie <b>6,0%</b> przyrostu sprzedaży, bo należności wzrosły w Q3 do <b>365&nbsp;mln PLN</b>, m.in. przez zatory w NFZ i zmiany fakturowania (KSeF). CIT liczę po <b>19%</b> (wobec 21,8% efektywnie w H1 2026). Zapowiadana przez CFO ulga B+R i pilotaż IP Box to potencjalny plus.</p></dd>
         </div>
         <div class="pt">
-          <dt>Wartość rezydualna<span>g 2,5% · Exit 8,5x EV/EBITDA</span></dt>
-          <dd><p>Starzenie się społeczeństwa pomaga popytowi w najbliższych latach, ale w stopie wzrostu wieczystego zostaję przy bazowym <b>2,5%</b> (cel inflacyjny). Mnożnik wyjścia obniżam z obecnych <b>10,1x</b> (na wynikach 2025A) do <b>8,5x</b>. Główny powód to brak planów ekspansji zagranicznej. Spółka ma w Polsce ciągle duży rynek, ale wraz z dojrzewaniem sektora i kurczeniem się populacji przestrzeń do wysokiego wzrostu będzie z czasem maleć.</p>
-          <p>Obie metody dobrze się wzajemnie sprawdzają: Gordon implikuje <b>7,9x</b> EV/EBITDA, a Exit Multiple stopę g na poziomie <b>2,9%</b>.</p></dd>
+          <dt>Wartość rezydualna i bilans<span>g 2,5% · Exit 8,5x EV/EBITDA</span></dt>
+          <dd><p>Wszystkie 30 spółek zależnych działa w Polsce, a strategia nie zakłada obecnie ekspansji zagranicznej. Polska ma jeszcze sporo do nadrobienia względem Europy Zachodniej, ale zakładam, że wraz z dojrzewaniem krajowego rynku dynamika będzie stopniowo zwalniać. Stąd konserwatywne <b>g = 2,5%</b> i kompresja mnożnika wyjścia z obecnych <b>9,8x</b> (EV/EBITDA 2026E) do <b>8,5x</b>. Obie metody dobrze się sprawdzają: Gordon implikuje <b>7,4x</b> EV/EBITDA, a Exit Multiple stopę g na poziomie <b>3,35%</b>.</p>
+          <p>Zwracam też uwagę na bilans. Dług netto/EBITDA doszedł w Q3 do <b>1,99x</b>, a w 2027 r. spółkę czeka refinansowanie kredytów. W pasywach jest ponad <b>103&nbsp;mln PLN</b> pozostałych zobowiązań finansowych (m.in. opcje put na udziały mniejszościowe) oraz blisko <b>497&nbsp;mln PLN</b> wartości firmy (goodwill).</p></dd>
         </div>
         <div class="pt">
           <dt>Jak liczę</dt>
-          <dd><p>Dyskontuję FCFF WACC-iem z CAPM. Wartość rezydualną liczę dwiema metodami i biorę z nich średnią 50/50. Z EV przechodzę na kapitał własny po odjęciu długu netto i udziałów niekontrolujących (NCI). Cena docelowa 12M to wartość dziś × (1 + Ke) minus dywidenda. ROIC liczę na średnim kapitale zainwestowanym (kapitał własny + NCI + dług netto).</p></dd>
+          <dd><p>Rok 0 to szacunek 2026E (na bazie 9M 2026), a prognoza obejmuje 2027P–2031P. Dyskontuję FCFF WACC-iem z CAPM, z wagami liczonymi na długu brutto. Wartość rezydualną liczę dwiema metodami i biorę z nich średnią 50/50. Z EV przechodzę na kapitał własny po odjęciu długu netto i udziałów niekontrolujących (bilans 2026/Q3). Cena docelowa 12M (grudzień 2027) to wartość dziś × (1 + Ke) minus prognozowana dywidenda.</p></dd>
         </div>
         <div class="pt end">
           <dt>Wniosek: TRZYMAJ</dt>
-          <dd><p>Diagnostyka to bardzo dobry, rentowny biznes, ale przy kursie 143,40 PLN większość tych atutów jest już w cenie. Z modelu wychodzi wartość godziwa na dziś <b>136,56 PLN</b> (−4,8%) oraz 12-miesięczna cena docelowa <b>146,24 PLN</b> (+2,0%, lub <b>+5,0%</b> łącznie z dywidendą 4,40 PLN). Kierunkowo jest to zbieżne z ostrożnym podejściem ostatnich raportów biur maklerskich.</p></dd>
+          <dd><p>Diagnostyka to bardzo dobry, rentowny lider rynku, ale przy kursie <b>143,40 PLN</b> większość tych atutów jest już w cenie. Z modelu v4 wychodzi wartość godziwa na dziś <b>145,18 PLN</b> (+1,2%) i 12-miesięczna cena docelowa <b>155,74 PLN</b> (+8,6%, lub <b>+11,7%</b> z prognozowaną dywidendą 4,40 PLN; polityka zakłada intencję wypłaty 50% zysku netto). Wniosek jest spójny z ostrożnym tonem ostatnich rekomendacji biur maklerskich (DM BOŚ 167,70 PLN i Trigon DM 181,00 PLN, oba „Trzymaj”).</p></dd>
         </div>
       </dl>
 
@@ -308,11 +311,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
             <tr><td>Ke = Rf + β × ERP</td><td>10,31%</td></tr>
             <tr><td>Kd · CIT</td><td>6,70% · 19%</td></tr>
             <tr><td>Kd(1−T)</td><td>5,43%</td></tr>
-            <tr><td>E/V · D/V</td><td>81,7% · 18,3%</td></tr>
-            <tr class="total"><td>WACC</td><td>9,42%</td></tr>
+            <tr><td>E/(E+D) · D/(E+D) brutto</td><td>79,7% · 20,3%</td></tr>
+            <tr class="total"><td>WACC</td><td>9,32%</td></tr>
           </tbody>
         </table></div>
-        <h3>Scenariusze, 2026P–2030P</h3>
+        <h3>Scenariusze, 2027P–2031P</h3>
         <div class="tbl"><table id="tblScen" aria-label="Założenia scenariuszy"></table></div>
       </aside>
     </div>
@@ -348,7 +351,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
       <b>Zastrzeżenie.</b> Projekt ma charakter wyłącznie edukacyjny i powstał jako część mojego portfolio. Nie stanowi rekomendacji inwestycyjnej w rozumieniu Rozporządzenia MAR (UE 596/2014) ani porady inwestycyjnej, prawnej czy podatkowej. Nie jestem licencjonowanym doradcą inwestycyjnym. Wycena opiera się na publicznych danych spółki i moich własnych założeniach, które mogą okazać się błędne. Inwestowanie w akcje wiąże się z ryzykiem utraty kapitału.
     </div>
     <div class="foot-row">
-      <span>Dane: sprawozdania roczne 2023A–2025A, raporty śródroczne 2026 · stan na grudzień 2026</span>
+      <span>Dane: sprawozdania 2024A–2025A, raport H1 2026, konferencja wynikowa Q3 2026 (27.11.2026) · stan na grudzień 2026</span>
       <span><a href="https://www.linkedin.com/in/michalrutkowski1">LinkedIn</a> · <a href="[WKLEJ_LINK_DO_GOOGLE_SHEETS]">Google Sheets</a></span>
     </div>
   </div>
@@ -363,35 +366,35 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color
    ========================================================= */
 const D = {
   price: 143.40, shares: 33756500, dps: 4.40,
-  debt: 1080644, cash: 18424, nci: 18795, bookEq: 528397,
+  debt: 1231000, cash: 25000, nci: 28627, bookEq: 575000,   // bilans 2026/Q3
   rf: 0.0606, beta: 0.85, erp: 0.05, kd: 0.067, tax: 0.19,
   wGordon: 0.5, buy: 0.15, sell: -0.05,
   sensStep: { wacc: 0.005, g: 0.0025, mult: 1.0 },
   hist: {
-    years: ["2023A","2024A","2025A"],
-    rev:    [1587979, 1950147, 2410467],
-    ebitda: [381505, 499536, 584495],
-    da:     [147245, 161525, 201794],
-    capex:  [81306, 132709, 204781],
-    dnwc:   [19790, 43198, 21303]
+    years: ["2024A","2025A","2026E"],
+    rev:    [1950147, 2410467, 2710000],
+    ebitda: [499536, 584495, 620590],
+    da:     [161525, 201794, 233060],
+    capex:  [132709, 204781, 203250],
+    dnwc:   [43198, 21303, 17972]
   },
-  projYears: ["2026P","2027P","2028P","2029P","2030P"]
+  projYears: ["2027P","2028P","2029P","2030P","2031P"]
 };
-D.netDebt  = D.debt - D.cash;                       // 1 062 220
+D.netDebt  = D.debt - D.cash;                       // 1 206 000
 D.mcap     = D.price * D.shares / 1000;             // 4 840 682
-D.marketEV = D.mcap + D.netDebt + D.nci;            // 5 921 697
-D.ic0      = D.bookEq + D.nci + D.netDebt;          // 1 609 412
+D.marketEV = D.mcap + D.netDebt + D.nci;            // 6 075 309
+D.ic0      = D.bookEq + D.nci + D.netDebt;          // 1 809 627
 D.ke       = D.rf + D.beta * D.erp;                 // 10,31%
 D.kdAT     = D.kd * (1 - D.tax);                    // 5,43%
-D.wE       = D.mcap / (D.mcap + D.debt);
-D.wD       = D.debt / (D.mcap + D.debt);
-D.wacc     = D.ke * D.wE + D.kdAT * D.wD;           // 9,42%
+D.wE       = D.mcap / (D.mcap + D.debt);            // wagi na długu brutto: 79,7%
+D.wD       = D.debt / (D.mcap + D.debt);            // 20,3%
+D.wacc     = D.ke * D.wE + D.kdAT * D.wD;           // 9,32%
 
 const flat = v => [v,v,v,v,v];
 const SCEN = {
-  pes:  { name:"Pesymistyczny", growth:flat(0.05), margin:flat(0.215), da:flat(0.088), capex:flat(0.085), nwc:flat(0.08), g:0.020, mult:7.0 },
-  base: { name:"Bazowy",        growth:flat(0.08), margin:flat(0.230), da:flat(0.085), capex:flat(0.075), nwc:flat(0.06), g:0.025, mult:8.5 },
-  opt:  { name:"Optymistyczny", growth:flat(0.11), margin:flat(0.245), da:flat(0.082), capex:flat(0.065), nwc:flat(0.04), g:0.030, mult:10.0 }
+  pes:  { name:"Pesymistyczny", growth:flat(0.05), margin:flat(0.215), da:flat(0.088), capex:flat(0.090), nwc:flat(0.08), g:0.020, mult:7.0 },
+  base: { name:"Bazowy",        growth:flat(0.08), margin:flat(0.230), da:flat(0.085), capex:flat(0.085), nwc:flat(0.06), g:0.025, mult:8.5 },
+  opt:  { name:"Optymistyczny", growth:flat(0.11), margin:flat(0.245), da:flat(0.082), capex:flat(0.082), nwc:flat(0.04), g:0.030, mult:10.0 }
 };
 
 /* =========================================================
@@ -522,9 +525,12 @@ function render(){
     row(`Exit Multiple (${fmt(r.m,1)}x)`, r.E.share, r.tpE, pct(r.E.pvTv/r.E.ev), `${fmt(r.rangeE[0],1)}–${fmt(r.rangeE[1],1)}`) +
     row("DCF łączony 50/50", r.blend, r.tpB, pct((D.wGordon*r.G.pvTv+(1-D.wGordon)*r.E.pvTv)/r.evBlend), "", true) +
     `<tr class="sub"><td>Kurs rynkowy</td><td>${fmt(D.price,2)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
+  const mid = run({ ...baseState("base"), mid:0.5 });
   $("valNotes").innerHTML =
     `<span>Total Return 12M z dywidendą 4,40 PLN: ${sp(tr)}</span>` +
-    `<span>Test krzyżowy: Gordon implikuje ${fmt(r.impliedMult,1)}x EV/EBITDA, Exit implikuje g ${pct(r.impliedG,1)}</span>`;
+    `<span>EV (DCF łączony): ${fmt(r.evBlend/1000,1)} mln PLN · ${fmt(r.evBlend/r.fc.ebitda[0],1)}x EV/EBITDA 2027P · ${fmt(r.kpi.evSales,1)}x EV/Sales 2027P</span>` +
+    `<span>Test krzyżowy: Gordon implikuje ${fmt(r.impliedMult,1)}x EV/EBITDA, Exit implikuje g ${pct(r.impliedG,2)}</span>` +
+    `<span>W trybie Mid-Year (dostępnym w Excelu): ${fmt(mid.blend,2)} PLN dziś / ${fmt(mid.tpB,2)} PLN 12M (${spct(mid.tpB/D.price-1)})</span>`;
 
   // profil ryzyka i potencjału: scenariusze skrajne tylko jako kontekst
   const sc = ["pes","base","opt"].map(k => ({ k, s:SCEN[k], r: k==="base" ? r : run(baseState(k)) }));
@@ -549,14 +555,14 @@ function render(){
     kr("FCFF / EBITDA", pct(k.conv[0]), pct(k.conv[1])) +
     kr("ROIC", pct(k.roic[0]), pct(k.roic[1])) +
     kr("Spread ROIC − WACC", sp(k.spread[0]), sp(k.spread[1])) +
-    kr("FCF yield (2025A · 2026P)", pct(k.fcfYield[0]), pct(k.fcfYield[1])) +
-    kr("Dług netto / EBITDA · EV / Sales 2026P", fmt(k.ndEbitda,1)+"x", fmt(k.evSales,1)+"x");
+    kr("FCF yield (2026E · 2027P)", pct(k.fcfYield[0]), pct(k.fcfYield[1])) +
+    kr("Dług netto / EBITDA · EV / Sales 2027P", fmt(k.ndEbitda,2)+"x", fmt(k.evSales,1)+"x");
 
   // most EV -> kapitał własny
   const br = (n,a,b,cls) => `<tr${cls?` class="${cls}"`:''}><td>${n}</td><td>${a}</td><td>${b}</td></tr>`;
   const eq = x => x.ev - D.netDebt - D.nci;
   $("tblBridge").tBodies[0].innerHTML =
-    br("PV FCFF 2026P–2030P", fmt(r.G.pv), fmt(r.E.pv)) +
+    br("PV FCFF 2027P–2031P", fmt(r.G.pv), fmt(r.E.pv)) +
     br("PV wartości rezydualnej", fmt(r.G.pvTv), fmt(r.E.pvTv)) +
     br("Enterprise Value", fmt(r.G.ev), fmt(r.E.ev), "sub-b") +
     br("(−) Dług netto", fmt(-D.netDebt), fmt(-D.netDebt)) +
@@ -586,7 +592,7 @@ function renderOps(r){
     line("(−) Amortyzacja (D&amp;A)", all("da")) +
     line("EBIT", ebit) +
     line("NOPAT (CIT 19%)", all("nopat")) +
-    line("(−) CapEx", all("capex")) +
+    line("(−) CapEx (z leasingiem MSSF 16)", all("capex")) +
     line("(−) Zmiana kapitału obrotowego (ΔNWC)", all("dnwc")) +
     line("FCFF", fcff, {cls:"total"}) +
     line("Marża FCFF", fcff.map((v,i)=>v/rev[i]), {cls:"sub", indent:true, f:v=>pct(v)}) +
@@ -609,7 +615,7 @@ function renderSens(r){
   sensTable("sensG", "WACC \\ g", r.gs, c=>pct(c,2), r.gridG, r.waccs);
   sensTable("sensE", "WACC \\ EV/EBITDA", r.ms, c=>fmt(c,1)+"x", r.gridE, r.waccs);
   // tabela założeń scenariuszy
-  const keys = [["Wzrost r/r","growth"],["Marża EBITDA","margin"],["D&amp;A / przychody","da"],["CapEx / przychody","capex"],["ΔNWC / Δprzychody","nwc"]];
+  const keys = [["Wzrost r/r","growth"],["Marża EBITDA","margin"],["D&amp;A / przychody","da"],["CapEx (MSSF 16)","capex"],["ΔNWC / Δprzychody","nwc"]];
   const order = ["pes","base","opt"];
   const short = {pes:"Pesym.", base:"Bazowy", opt:"Optym."};
   const th = order.map(s=>`<th class="${s==="base"?'on':''}">${short[s]}</th>`).join("");
@@ -686,7 +692,7 @@ function renderCharts(r){
 
   const rd = [r.rangeG, r.rangeE], base = [r.G?r.G.share:NaN, r.E.share];
   const all = [...r.rangeG, ...r.rangeE, D.price].filter(isFinite);
-  const lo = Math.floor((Math.min(...all)-15)/10)*10, hi = Math.ceil((Math.max(...all)+15)/10)*10;
+  const lo = Math.floor((Math.min(...all)-15)/20)*20, hi = Math.ceil((Math.max(...all)+15)/20)*20;
   if (!chRange){
     chRange = new Chart($("chRange"), {
       type:"bar", plugins:[rangePlugin],
@@ -695,7 +701,7 @@ function renderCharts(r){
         layout:{ padding:{ top:22, left:4, right:8 } },
         plugins:{ legend:{display:false}, rangeMarks:{ base },
           tooltip:{ callbacks:{ label:c=>{ const [a,b]=c.raw; return [`Min: ${fmt(a,2)} PLN`, `Bazowa: ${fmt(chRange.options.plugins.rangeMarks.base[c.dataIndex],2)} PLN`, `Max: ${fmt(b,2)} PLN`, `Kurs: ${fmt(D.price,2)} PLN`]; } } } },
-        scales:{ x:{ min:lo, max:hi, grid:{color:C.grid}, border:{display:false}, ticks:{ callback:v=>fmt(v) } },
+        scales:{ x:{ min:lo, max:hi, grid:{color:C.grid}, border:{display:false}, ticks:{ stepSize:20, callback:v=>fmt(v) } },
                  y:{ grid:{display:false}, ticks:{ color:C.ink, font:{ weight:600 } } } } }
     });
   } else {
